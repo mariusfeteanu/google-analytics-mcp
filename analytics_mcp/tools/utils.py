@@ -14,6 +14,7 @@
 
 """Common utilities used by the MCP server."""
 
+import logging
 from typing import Any, Dict
 
 from google.analytics import admin_v1beta, data_v1beta, admin_v1alpha
@@ -45,8 +46,12 @@ _READ_ONLY_ANALYTICS_SCOPE = (
 )
 
 
+_logger = logging.getLogger(__name__)
+
+
 def _create_credentials() -> google.auth.credentials.Credentials:
     """Returns Application Default Credentials with read-only scope."""
+    _logger.info("Creating Google Analytics credentials using Application Default Credentials")
     credentials, _ = google.auth.default(scopes=[_READ_ONLY_ANALYTICS_SCOPE])
     return credentials
 
@@ -56,6 +61,7 @@ def create_admin_api_client() -> admin_v1beta.AnalyticsAdminServiceAsyncClient:
 
     Uses Application Default Credentials with read-only scope.
     """
+    _logger.info("Creating Google Analytics Admin API async client")
     return admin_v1beta.AnalyticsAdminServiceAsyncClient(
         client_info=_CLIENT_INFO, credentials=_create_credentials()
     )
@@ -66,6 +72,7 @@ def create_data_api_client() -> data_v1beta.BetaAnalyticsDataAsyncClient:
 
     Uses Application Default Credentials with read-only scope.
     """
+    _logger.info("Creating Google Analytics Data API async client")
     return data_v1beta.BetaAnalyticsDataAsyncClient(
         client_info=_CLIENT_INFO, credentials=_create_credentials()
     )
@@ -77,6 +84,7 @@ def create_admin_alpha_api_client() -> (
     """Returns a properly configured Google Analytics Admin API (alpha) async client.
     Uses Application Default Credentials with read-only scope.
     """
+    _logger.info("Creating Google Analytics Admin API (alpha) async client")
     return admin_v1alpha.AnalyticsAdminServiceAsyncClient(
         client_info=_CLIENT_INFO, credentials=_create_credentials()
     )

@@ -68,3 +68,4 @@ pylintrc.test
 
 .env
 .ai/
+creds.json
